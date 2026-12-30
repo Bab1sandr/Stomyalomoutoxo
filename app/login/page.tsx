@@ -1,0 +1,5 @@
+"use client";import {useState} from "react";import {client} from "@/lib/client";
+export default function Login(){const[m,setM]=useState("");
+async function go(f:FormData,up:boolean){const c={email:String(f.get("email")),password:String(f.get("password"))};const a=client().auth;const{error}=up?await a.signUp(c):await a.signInWithPassword(c);if(error)return setM(error.message);if(up)return setM("Check your email. An administrator must then approve you.");location.href="/"}
+return <form className="max-w-sm mx-auto space-y-3" action={f=>go(f,false)}><h2>Sign in</h2><input name="email" type="email" placeholder="Email" required/><input name="password" type="password" placeholder="Password" minLength={8} required/>
+<button className="btn">Sign in</button> <button type="button" onClick={e=>go(new FormData(e.currentTarget.form!),true)}>Request access</button> <button type="button" onClick={async()=>{await client().auth.signOut();location.href="/"}}>Sign out</button><p role="status">{m}</p></form>}
